@@ -189,6 +189,41 @@ svg {
   color: var(--color-text);
 }
 
+/* Botón hamburguesa: oculto en la compu, aparece en el responsive */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 44px;                     /* 44px: tamaño mínimo cómodo para el dedo */
+  height: 44px;
+  padding: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.nav-toggle__bar {
+  display: block;
+  height: 2px;
+  background-color: var(--color-text);
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+/* Cuando el menú está abierto, las 3 barras forman una X.
+   El JS cambia aria-expanded y el CSS reacciona a ese atributo. */
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
 
 /* ===== 6. HERO (portada) ===== */
 .hero {
@@ -436,34 +471,65 @@ main section:not(.hero) {
 
 
 /* ===== 9. RESPONSIVE =====
-   En pantallas de 768px o menos (celulares y tablets chicas).
-   El menú hamburguesa llega en la etapa de JavaScript; por
-   ahora el menú se desliza de costado.                     */
+   En pantallas de 768px o menos (celulares y tablets chicas). */
 @media (max-width: 768px) {
   :root {
     --header-height: 64px;
-  }
-
-  .header {
-    gap: 1rem;
   }
 
   .header__logo img {
     height: 44px;
   }
 
+  .nav-toggle {
+    display: flex;
+  }
+
+  /* El menú se vuelve un panel que cubre la pantalla debajo del header.
+     Usamos absolute (no fixed) porque el backdrop-filter del header
+     hace que los hijos "fixed" se posicionen respecto del header.   */
   .nav {
-    min-width: 0;           /* deja que el menú se achique dentro del header */
-    overflow-x: auto;       /* si no entra, se desliza horizontalmente */
+    position: absolute;
+    top: 100%;                       /* justo debajo del header */
+    left: 0;
+    right: 0;
+    height: calc(100vh - var(--header-height));
+    height: calc(100svh - var(--header-height));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-bg);
+    /* Cerrado: invisible y corrido hacia arriba */
+    opacity: 0;
+    visibility: hidden;              /* además lo saca del Tab del teclado */
+    transform: translateY(-1rem);
+    transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+  }
+
+  /* Abierto: la clase la agrega el JavaScript */
+  .nav.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
   }
 
   .nav__list {
-    gap: 1.25rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
   }
 
   .nav__list a {
-    white-space: nowrap;
-    font-size: 0.7rem;
+    font-family: var(--font-title);
+    font-size: 1.75rem;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    color: var(--color-text);
+  }
+
+  /* Evita que la página de fondo se mueva con el menú abierto */
+  body.menu-open {
+    overflow: hidden;
   }
 
   .gallery__grid {
