@@ -1,4 +1,251 @@
 /* ==========================================================
    Tomás | Barbería Tandil — Estilos
-   Etapa 2: acá vamos a definir colores, tipografías y layout.
+   ----------------------------------------------------------
+   1. Variables
+   2. Reset
+   3. Base (cuerpo, títulos, links)
+   4. Componentes reutilizables (botón)
+   5. Header
+   6. Hero
+   7. Secciones
+   8. Footer
+   9. Responsive (celulares)
    ========================================================== */
+
+
+/* ===== 1. VARIABLES =====
+   Todos los colores, fuentes y medidas en un solo lugar.
+   Se usan así: color: var(--color-text);                  */
+:root {
+  /* Colores */
+  --color-bg:       #0a0a0a;   /* negro principal (fondo)      */
+  --color-surface:  #141414;   /* negro un poco más claro      */
+  --color-border:   #2a2a2a;   /* líneas sutiles               */
+  --color-text:     #f5f5f5;   /* blanco (no puro, cansa menos) */
+  --color-muted:    #a3a3a3;   /* gris para textos secundarios */
+
+  /* Tipografías */
+  --font-title: "Playfair Display", Georgia, serif;
+  --font-body:  "Montserrat", Arial, sans-serif;
+
+  /* Medidas */
+  --header-height: 80px;
+  --max-width: 1100px;
+  --transition: 0.3s ease;
+}
+
+
+/* ===== 2. RESET =====
+   Saca los márgenes y comportamientos raros que cada
+   navegador trae por defecto, para partir de cero.        */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;   /* el ancho incluye padding y borde */
+  margin: 0;
+  padding: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;          /* una imagen nunca se sale de su caja */
+  height: auto;
+}
+
+ul {
+  list-style: none;         /* saca los puntitos de las listas */
+}
+
+
+/* ===== 3. BASE ===== */
+html {
+  scroll-behavior: smooth;                     /* scroll suave al tocar el menú */
+  scroll-padding-top: var(--header-height);   /* que el header fijo no tape los títulos */
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;          /* 1rem = 16px */
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-title);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+
+/* ===== 4. COMPONENTES ===== */
+
+/* Botón principal: borde blanco que se rellena al pasar el mouse */
+.btn {
+  display: inline-block;
+  padding: 0.9rem 2.25rem;
+  border: 1px solid var(--color-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+
+/* ===== 5. HEADER ===== */
+.header {
+  position: fixed;          /* queda pegado arriba al hacer scroll */
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;             /* por encima del resto del contenido */
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: max(1.5rem, (100% - var(--max-width)) / 2);
+  background-color: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(8px);          /* efecto vidrio esmerilado */
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header__logo img {
+  height: 56px;
+  width: auto;
+}
+
+.nav__list {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav__list a {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  transition: color var(--transition);
+}
+
+.nav__list a:hover,
+.nav__list a:focus-visible {
+  color: var(--color-text);
+}
+
+
+/* ===== 6. HERO (portada) ===== */
+.hero {
+  min-height: 100vh;        /* ocupa toda la pantalla */
+  min-height: 100svh;       /* versión que respeta la barra del navegador en celulares */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: var(--header-height) 1.5rem 0;
+  text-align: center;
+  background: radial-gradient(circle at center, #1c1c1c 0%, var(--color-bg) 70%);
+}
+
+.hero__eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.hero__title {
+  font-size: clamp(3rem, 12vw, 6.5rem);
+  font-weight: 500;
+}
+
+.hero__title span {
+  display: block;
+  font-style: italic;
+}
+
+.hero__text {
+  max-width: 32ch;
+  font-size: 1.1rem;
+  color: var(--color-muted);
+}
+
+
+/* ===== 7. SECCIONES ===== */
+main section:not(.hero) {
+  padding-block: 6rem;
+  padding-inline: max(1.5rem, (100% - var(--max-width)) / 2);
+  border-top: 1px solid var(--color-border);
+}
+
+
+/* ===== 8. FOOTER ===== */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2rem max(1.5rem, (100% - var(--max-width)) / 2);
+  border-top: 1px solid var(--color-border);
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.footer a:hover {
+  color: var(--color-text);
+}
+
+
+/* ===== 9. RESPONSIVE =====
+   En pantallas de 768px o menos (celulares y tablets chicas).
+   El menú hamburguesa llega en la etapa de JavaScript; por
+   ahora el menú se desliza de costado.                     */
+@media (max-width: 768px) {
+  :root {
+    --header-height: 64px;
+  }
+
+  .header {
+    gap: 1rem;
+  }
+
+  .header__logo img {
+    height: 44px;
+  }
+
+  .nav {
+    min-width: 0;           /* deja que el menú se achique dentro del header */
+    overflow-x: auto;       /* si no entra, se desliza horizontalmente */
+  }
+
+  .nav__list {
+    gap: 1.25rem;
+  }
+
+  .nav__list a {
+    white-space: nowrap;
+    font-size: 0.7rem;
+  }
+}
