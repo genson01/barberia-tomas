@@ -8,6 +8,7 @@
    5. Header
    6. Hero
    7. Secciones
+   7.1 Servicios
    8. Footer
    9. Responsive (celulares)
    ========================================================== */
@@ -198,6 +199,95 @@ main section:not(.hero) {
   padding-block: 6rem;
   padding-inline: max(1.5rem, (100% - var(--max-width)) / 2);
   border-top: 1px solid var(--color-border);
+}
+
+.section__subtitle {
+  max-width: 45ch;
+  margin: -0.75rem auto 3.5rem;   /* centrado, más pegado al título */
+  text-align: center;
+  color: var(--color-muted);
+}
+
+
+/* ===== 7.1 SERVICIOS ===== */
+
+/* Grid automático: tantas columnas como entren, cada una de
+   mínimo 260px. En la compu entran 3, en el celular 1.      */
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;           /* todas las tarjetas igual de altas */
+}
+
+.service-card {
+  position: relative;             /* para ubicar el badge adentro */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2.5rem 2rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  text-align: center;
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.service-card:hover {
+  transform: translateY(-6px);    /* se levanta un poco */
+  border-color: var(--color-muted);
+}
+
+.service-card__title {
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+
+.service-card__price {
+  font-family: var(--font-title);
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.service-card__text {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.service-card__btn {
+  margin-top: auto;               /* empuja el botón al fondo de la tarjeta */
+  width: 100%;
+}
+
+/* Tarjeta destacada (Combo) */
+.service-card--featured {
+  border-color: var(--color-text);
+}
+
+.service-card--featured .service-card__btn {
+  background-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+.service-card--featured .service-card__btn:hover,
+.service-card--featured .service-card__btn:focus-visible {
+  background-color: transparent;
+  color: var(--color-text);
+}
+
+.service-card__badge {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);   /* centrado sobre el borde superior */
+  padding: 0.3rem 1rem;
+  background-color: var(--color-text);
+  color: var(--color-bg);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 
