@@ -58,14 +58,49 @@
 
   <main>
 
-    <!-- ===== 1. INICIO (hero) ===== -->
-    <section id="inicio" class="hero">
-      <p class="hero__eyebrow">Tandil · Buenos Aires</p>
-      <h1 class="hero__title">Tomás <span>Barbería</span></h1>
-      <p class="hero__text">Te ayudo a potenciar tu imagen.</p>
-      <a href="https://wa.me/5492494377534?text=Hola%20Tom%C3%A1s%2C%20quiero%20reservar%20un%20turno"
-         class="btn" target="_blank" rel="noopener">Reservá tu turno</a>
-    </section>
+    <!-- ===== 1. INICIO (hero) + efecto tijera =====
+         .cut es el "escenario" del efecto. El JS duplica el hero
+         para tener dos mitades y anima todo según el scroll.
+         Sin JavaScript, el hero se ve normal.                 -->
+    <div class="cut">
+      <div class="cut__stage">
+
+        <section id="inicio" class="hero">
+          <p class="hero__eyebrow">Tandil · Buenos Aires</p>
+          <h1 class="hero__title">Tomás <span>Barbería</span></h1>
+          <p class="hero__text">Te ayudo a potenciar tu imagen.</p>
+          <a href="https://wa.me/5492494377534?text=Hola%20Tom%C3%A1s%2C%20quiero%20reservar%20un%20turno"
+             class="btn" target="_blank" rel="noopener">Reservá tu turno</a>
+          <p class="hero__hint" aria-hidden="true">Deslizá para cortar ↓</p>
+        </section>
+
+        <!-- Línea de corte que deja la tijera -->
+        <div class="cut__line" aria-hidden="true"></div>
+
+        <!-- Tijera: dos piezas que giran sobre el mismo tornillo -->
+        <div class="cut__scissors" aria-hidden="true">
+          <svg class="scissors" viewBox="0 0 100 160">
+            <!-- Pieza A: mango arriba a la izquierda, hoja abajo -->
+            <g class="scissors__piece">
+              <circle cx="30" cy="24" r="15"/>
+              <path d="M39 36 L50 70"/>
+              <path class="scissors__blade" d="M50 70 L57 77 L51 156 Z"/>
+            </g>
+            <!-- Pieza B: la misma pieza en espejo -->
+            <g transform="translate(100 0) scale(-1 1)">
+              <g class="scissors__piece">
+                <circle cx="30" cy="24" r="15"/>
+                <path d="M39 36 L50 70"/>
+                <path class="scissors__blade" d="M50 70 L57 77 L51 156 Z"/>
+              </g>
+            </g>
+            <!-- Tornillo central -->
+            <circle class="scissors__pin" cx="50" cy="70" r="3.5"/>
+          </svg>
+        </div>
+
+      </div>
+    </div>
 
     <!-- ===== 2. SERVICIOS ===== -->
     <section id="servicios" class="services">

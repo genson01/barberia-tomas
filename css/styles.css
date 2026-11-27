@@ -7,6 +7,7 @@
    4. Componentes reutilizables (botón)
    5. Header
    6. Hero
+   6.1 Efecto tijera
    7. Secciones
    7.1 Servicios
    7.2 Galería
@@ -260,6 +261,121 @@ svg {
   max-width: 32ch;
   font-size: 1.1rem;
   color: var(--color-muted);
+}
+
+.hero__hint {
+  display: none;                 /* solo aparece si el efecto tijera está activo */
+  position: absolute;
+  bottom: 2rem;
+  left: 0;
+  right: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+
+/* ===== 6.1 EFECTO TIJERA =====
+   El JS agrega la clase .cut--active y actualiza 3 variables
+   según el scroll:
+     --cut   (0 → 1): cuánto bajó la tijera
+     --split (0 → 1): cuánto se separaron las mitades
+     --blade (grados): cuánto se abren las hojas
+   El CSS solo lee esas variables para dibujar.               */
+.cut--active {
+  --cut: 0;
+  --split: 0;
+  --blade: 0deg;
+  position: relative;
+  z-index: 2;                    /* por encima de Servicios, que pasa por debajo */
+  height: 220vh;                 /* recorrido de scroll que dura el efecto */
+  margin-bottom: -100vh;         /* Servicios empieza a subir por debajo del hero */
+}
+
+.cut--active .cut__stage {
+  position: sticky;              /* queda fijo mientras dura el recorrido */
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.cut--active .hero {
+  position: absolute;
+  inset: 0;
+  will-change: transform;        /* le avisa al navegador que esto se va a animar */
+}
+
+.cut--active .hero__hint {
+  display: block;
+  opacity: calc(1 - var(--cut) * 4);   /* desaparece apenas empezás a bajar */
+}
+
+/* Cada mitad es una copia del hero recortada con clip-path */
+.cut__half--left {
+  clip-path: inset(0 50% 0 0);         /* muestra solo la mitad izquierda */
+  transform: translateX(calc(var(--split) * -55%));
+}
+
+.cut__half--right {
+  clip-path: inset(0 0 0 50%);         /* muestra solo la mitad derecha */
+  transform: translateX(calc(var(--split) * 55%));
+}
+
+/* Recorrido vertical de la tijera: desde abajo del header hasta el final */
+.cut__stage {
+  --scissors-y: calc(var(--header-height) + var(--cut) * (100% - var(--header-height) - 9.5rem));
+}
+
+.cut__line,
+.cut__scissors {
+  display: none;
+}
+
+.cut--active .cut__line {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: calc(var(--scissors-y) + 3.8rem);   /* la línea llega hasta la tijera */
+  background-color: var(--color-text);
+  opacity: calc(0.6 - var(--split));
+}
+
+.cut--active .cut__scissors {
+  display: block;
+  position: absolute;
+  top: var(--scissors-y);
+  left: 50%;
+  width: 5.5rem;
+  transform: translateX(-50%);
+  opacity: calc(1 - var(--split) * 2.5);
+  color: var(--color-text);
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.8));
+}
+
+.scissors {
+  width: 100%;
+  height: auto;
+  stroke-width: 5;
+}
+
+.scissors__piece {
+  transform-box: view-box;
+  transform-origin: 50px 70px;         /* gira alrededor del tornillo */
+  transform: rotate(var(--blade));
+}
+
+.scissors__blade {
+  fill: currentColor;
+  stroke: none;
+}
+
+.scissors__pin {
+  fill: var(--color-bg);
+  stroke-width: 2;
 }
 
 
