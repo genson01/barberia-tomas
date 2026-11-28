@@ -311,6 +311,14 @@ svg {
                                     clip-path hace que solo cuente la parte visible */
 }
 
+/* El botón del hero existe dos veces (una por mitad). Si el mouse está
+   sobre CUALQUIERA de los dos, pintamos LOS DOS, así se ve como uno solo.
+   :has() significa "si .cut contiene un botón con hover..."           */
+.cut--active:has(.hero .btn:hover, .hero .btn:focus-visible) .hero .btn {
+  background-color: var(--color-text);
+  color: var(--color-bg);
+}
+
 .cut--active .hero__hint {
   display: block;
   opacity: calc(1 - var(--cut) * 4);   /* desaparece apenas empezás a bajar */
