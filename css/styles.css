@@ -492,6 +492,29 @@ main section:not(.hero) {
   line-height: 1;
 }
 
+/* Comparación de precio del combo: precio tachado + ahorro */
+.service-card__compare {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: -0.5rem;        /* más pegado al precio de abajo */
+  font-size: 0.85rem;
+}
+
+.service-card__compare del {
+  color: var(--color-muted);     /* <del> ya trae el tachado por defecto */
+}
+
+.service-card__saving {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--color-whatsapp);
+  border-radius: 999px;
+  color: var(--color-whatsapp);  /* verde: el mismo "color de acción" del sitio */
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
 .service-card__text {
   color: var(--color-muted);
   font-size: 0.95rem;
