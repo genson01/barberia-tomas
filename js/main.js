@@ -118,6 +118,11 @@ function updateScissors() {
   cut.style.setProperty("--cut", cutProgress);
   cut.style.setProperty("--split", splitProgress);
   cut.style.setProperty("--blade", `${bladeAngle}deg`);
+
+  // Cuando la portada empieza a abrirse, aparecen los Servicios de abajo
+  if (splitProgress > 0.35) {
+    revealServices();
+  }
 }
 
 // Limita un número entre 0 y 1
@@ -199,3 +204,69 @@ lightbox.addEventListener("touchend", (event) => {
     showPhoto(distance < 0 ? currentIndex + 1 : currentIndex - 1);
   }
 });
+
+
+// ===== ANIMACIONES DE APARICIÓN AL HACER SCROLL =====
+// Los elementos arrancan invisibles (clase .reveal) y aparecen
+// (clase .is-visible) cuando entran en pantalla.
+
+const revealTargets = document.querySelectorAll(`
+  main section:not(.hero) h2,
+  .section__subtitle,
+  .services__note,
+  .service-card,
+  .gallery__grid li,
+  .gallery__more,
+  .contact__card
+`);
+
+// Los Servicios pasan por DEBAJO de la portada: si el efecto tijera está
+// activo, los mostramos cuando la portada se abre (ver updateScissors).
+const scissorsActive = cut && cut.classList.contains("cut--active");
+
+if (!prefersReducedMotion) {
+  // 1. Preparamos cada elemento
+  revealTargets.forEach((element) => {
+    element.classList.add("reveal");
+
+    // Las tarjetas y fotos aparecen "en cascada": cada una un poquito
+    // después que la anterior (0ms, 90ms, 180ms...)
+    if (element.matches(".service-card, .gallery__grid li")) {
+      const position = [...element.parentElement.children].indexOf(element);
+      element.style.setProperty("--reveal-delay", `${position * 90}ms`);
+    }
+  });
+
+  // 2. El observador: avisa cuando un elemento entra en pantalla
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);   // ya apareció: dejamos de mirarlo
+      }
+    });
+  }, {
+    threshold: 0.15,                        // cuando se ve al menos el 15%
+  });
+
+  // 3. Le decimos qué elementos mirar
+  revealTargets.forEach((element) => {
+    const isInServices = element.closest(".services");
+    if (!(scissorsActive && isInServices)) {
+      observer.observe(element);
+    }
+  });
+
+  // 4. Si la página cargó ya scrolleada (ej: al recargar a mitad de página),
+  //    revisamos enseguida si los Servicios tienen que estar visibles.
+  if (scissorsActive) {
+    updateScissors();
+  }
+}
+
+// Muestra todos los elementos de Servicios (la llama el efecto tijera)
+function revealServices() {
+  document.querySelectorAll(".services .reveal:not(.is-visible)").forEach((element) => {
+    element.classList.add("is-visible");
+  });
+}
