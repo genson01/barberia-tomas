@@ -129,3 +129,73 @@ function clamp(value) {
 function easeInOut(t) {
   return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 }
+
+
+// ===== LIGHTBOX DE LA GALERÍA =====
+
+const galleryButtons = document.querySelectorAll(".gallery__open");
+const lightbox = document.querySelector(".lightbox");
+const lightboxImg = lightbox.querySelector(".lightbox__img");
+const lightboxCaption = lightbox.querySelector(".lightbox__caption");
+const lightboxCounter = lightbox.querySelector(".lightbox__counter");
+
+let currentIndex = 0;   // qué foto se está mostrando (0 = la primera)
+
+// Muestra la foto número "index" dentro del lightbox
+function showPhoto(index) {
+  const total = galleryButtons.length;
+  // El % hace que sea circular: después de la última vuelve a la primera,
+  // y antes de la primera va a la última.
+  currentIndex = (index + total) % total;
+
+  const photo = galleryButtons[currentIndex].querySelector("img");
+  lightboxImg.src = photo.src;
+  lightboxImg.alt = photo.alt;
+  lightboxCaption.textContent = photo.alt;
+  lightboxCounter.textContent = `${currentIndex + 1} / ${total}`;
+
+  // Reinicia la animación de entrada en cada cambio de foto
+  lightboxImg.style.animation = "none";
+  lightboxImg.offsetHeight;           // fuerza al navegador a "registrar" el cambio
+  lightboxImg.style.animation = "";
+}
+
+// 1. Al tocar una foto de la galería: se abre en esa foto
+galleryButtons.forEach((button, index) => {
+  button.addEventListener("click", () => {
+    showPhoto(index);
+    lightbox.showModal();             // abre el <dialog> como ventana modal
+  });
+});
+
+// 2. Botones de cerrar, anterior y siguiente
+lightbox.querySelector(".lightbox__close").addEventListener("click", () => lightbox.close());
+lightbox.querySelector(".lightbox__prev").addEventListener("click", () => showPhoto(currentIndex - 1));
+lightbox.querySelector(".lightbox__next").addEventListener("click", () => showPhoto(currentIndex + 1));
+
+// 3. Tocar el fondo oscuro (fuera de la foto y los botones) también cierra
+lightbox.addEventListener("click", (event) => {
+  if (event.target === lightbox) {
+    lightbox.close();
+  }
+});
+
+// 4. Flechas del teclado (Escape ya lo maneja el <dialog> solo)
+lightbox.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowLeft") showPhoto(currentIndex - 1);
+  if (event.key === "ArrowRight") showPhoto(currentIndex + 1);
+});
+
+// 5. Deslizar con el dedo en el celular
+let touchStartX = 0;
+
+lightbox.addEventListener("touchstart", (event) => {
+  touchStartX = event.touches[0].clientX;
+}, { passive: true });
+
+lightbox.addEventListener("touchend", (event) => {
+  const distance = event.changedTouches[0].clientX - touchStartX;
+  if (Math.abs(distance) > 50) {                 // ignoramos toques chiquitos
+    showPhoto(distance < 0 ? currentIndex + 1 : currentIndex - 1);
+  }
+});
