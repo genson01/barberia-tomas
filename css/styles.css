@@ -8,6 +8,7 @@
    5. Header
    6. Hero
    6.1 Efecto tijera
+   6.2 Animaciones de aparición
    7. Secciones
    7.1 Servicios
    7.2 Galería
@@ -389,6 +390,30 @@ svg {
 .scissors__pin {
   fill: var(--color-bg);
   stroke-width: 2;
+}
+
+
+/* ===== 6.2 ANIMACIONES DE APARICIÓN =====
+   El JS agrega .reveal (invisible) y después .is-visible (aparece).
+   Usamos la propiedad "translate" y no "transform" a propósito:
+   así no pisa el transform del hover de las tarjetas.            */
+.reveal {
+  opacity: 0;
+}
+
+.reveal.is-visible {
+  animation: reveal-up 0.8s ease var(--reveal-delay, 0ms) both;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 30px;          /* arranca 30px más abajo */
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 
 
